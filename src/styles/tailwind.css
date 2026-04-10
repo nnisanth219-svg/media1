@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --indigo: #4F46E5;
+  --indigo-dark: #3730A3;
+  --indigo-light: #6366F1;
+  --teal: #14B8A6;
+  --teal-dark: #0D9488;
+  --teal-light: #2DD4BF;
+  --midnight: #0F172A;
+  --midnight-mid: #1E293B;
+  --midnight-light: #334155;
+  --slate: #94A3B8;
+  --slate-dim: #64748B;
+  --slate-faint: #475569;
+  --foreground: #F8FAFC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--midnight);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--midnight); }
+::-webkit-scrollbar-thumb { background: var(--slate-faint); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--indigo); }
+
+/* ── Typewriter ── */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes blinkCursor {
+  0%, 100% { border-right-color: var(--teal); }
+  50% { border-right-color: transparent; }
+}
+.typewriter-text {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--teal);
+  width: 0;
+  animation: typewriter 2.4s steps(28, end) 1.2s forwards,
+             blinkCursor 0.8s step-end 3.6s 4;
+}
+
+/* ── Scan Line ── */
+@keyframes scanDown {
+  0%   { top: 0%; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(20,184,166,0.5), transparent);
+  animation: scanDown 6s ease-in-out infinite;
+  pointer-events: none;
+  top: 0;
+}
+
+/* ── Waveform Pulse ── */
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50%       { transform: scaleY(1); }
+}
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  background: var(--indigo);
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: waveBar 1.2s ease-in-out infinite;
+}
+.wave-bar-teal {
+  background: var(--teal);
+}
+
+/* ── Grain Overlay ── */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  z-index: 5;
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Shimmer Button ── */
+@keyframes shimmer {
+  from { background-position: 0 0; }
+  to   { background-position: -200% 0; }
+}
+.btn-shimmer {
+  background: linear-gradient(
+    105deg,
+    var(--teal) 0%,
+    #5EEAD4 40%,
+    var(--teal) 60%,
+    #0D9488 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Stats Counter ── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.stat-animate {
+  animation: countUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+/* ── Indigo Glow ── */
+.indigo-glow {
+  box-shadow: 0 0 60px rgba(79, 70, 229, 0.3), 0 0 120px rgba(79, 70, 229, 0.12);
+}
+.teal-glow {
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+}
+
+/* ── Video Progress ── */
+.player-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--slate-faint);
+  border-radius: 2px;
+  cursor: pointer;
+  width: 100%;
+}
+.player-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--teal);
+  cursor: pointer;
+  margin-top: -5px;
+}
+.player-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* ── Marquee ── */
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marqueeScroll 32s linear infinite;
+  white-space: nowrap;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Sticky Bar ── */
+.sticky-bar {
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sticky-bar.visible {
+  transform: translateY(0);
+}
+
+/* ── Pull Quote ── */
+.pull-quote::before {
+  content: '\201C';
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 6rem;
+  line-height: 0;
+  color: var(--indigo);
+  opacity: 0.4;
+  position: absolute;
+  top: 1.5rem;
+  left: -0.5rem;
+}
+
+/* ── Bento Card Hover ── */
+.bento-card {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.bento-card:hover {
+  border-color: rgba(79, 70, 229, 0.5);
+  box-shadow: 0 8px 40px rgba(79, 70, 229, 0.12);
+  transform: translateY(-3px);
+}
+
+/* ── Activity Meter ── */
+@keyframes vuLeft {
+  0%,100% { height: 30%; }
+  25%      { height: 85%; }
+  50%      { height: 55%; }
+  75%      { height: 70%; }
+}
+@keyframes vuRight {
+  0%,100% { height: 40%; }
+  25%      { height: 60%; }
+  50%      { height: 90%; }
+  75%      { height: 45%; }
+}
+.vu-left  { animation: vuLeft  1.8s ease-in-out infinite; }
+.vu-right { animation: vuRight 1.8s ease-in-out infinite 0.3s; }
+
+@media (max-width: 768px) {
+  .typewriter-text {
+    white-space: normal;
+    border-right: none;
+    width: auto;
+    animation: none;
+    opacity: 1;
+  }
+}
